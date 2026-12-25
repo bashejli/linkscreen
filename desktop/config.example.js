@@ -1,6 +1,6 @@
-// Kopjoje si config.js dhe vendos të dhënat e tua
+// Copy this file to config.js and add your own values
 window.CONFIG = {
-  SUPABASE_URL: "https://PROJEKTI.supabase.co",
-  SUPABASE_KEY: "CELESI_ANON",
-  WEB_URL: "https://multiview.vercel.app",
+  SUPABASE_URL: "https://YOUR_PROJECT.supabase.co",
+  SUPABASE_KEY: "YOUR_ANON_KEY",
+  WEB_URL: "https://linkscreen.vercel.app",
 };

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="sq">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>MultiView</title>
+  <title>LinkScreen</title>
   <style>
     body { margin: 0; padding: 24px; background: #14213d; color: #fff; font-family: "Segoe UI", sans-serif; text-align: center; }
     #code { font-size: 3rem; font-weight: 700; letter-spacing: .2em; color: #fca311; margin: 12px 0; }
@@ -11,12 +11,12 @@
   </style>
 </head>
 <body>
-  <h2>Lidh një pajisje</h2>
-  <img id="qr" alt="QR Code">
-  <p>ose hap multiview.vercel.app dhe shkruaj</p>
+  <h2>Link a device</h2>
+  <img id="qr" alt="QR code">
+  <p>or open <span id="host"></span> and enter</p>
   <div id="code">------</div>
-  <p id="status">Po lidhem…</p>
-  <button id="stop" hidden>Shkëpute pajisjen</button>
+  <p id="status">Connecting…</p>
+  <button id="stop" hidden>Disconnect device</button>
   <script src="node_modules/@supabase/supabase-js/dist/umd/supabase.js"></script>
   <script src="config.js"></script>
   <script src="renderer.js"></script>

@@ -2,8 +2,10 @@ const { SUPABASE_URL, SUPABASE_KEY, WEB_URL } = window.CONFIG;
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
 const $ = (id) => document.getElementById(id);
-const channel = client.channel(`mv-${code}`);
+const channel = client.channel(`ls-${code}`);
 let current = null;
+
+$("host").textContent = new URL(WEB_URL).host;
 
 const send = (payload) => channel.send({ type: "broadcast", event: "signal", payload });
 
@@ -21,7 +23,7 @@ function stop(notify = true) {
   current.stream?.getTracks().forEach((t) => t.stop());
   current = null;
   $("stop").hidden = true;
-  $("status").textContent = "Gati për lidhje.";
+  $("status").textContent = "Ready to connect.";
 }
 
 async function start(session) {
@@ -46,7 +48,7 @@ async function start(session) {
   pc.onconnectionstatechange = async () => {
     if (current !== session) return;
     if (pc.connectionState === "connected") {
-      $("status").textContent = "Pajisja u lidh.";
+      $("status").textContent = "Device connected.";
       const params = sender.getParameters();
       if (params.encodings?.length) {
         params.encodings[0].maxBitrate = 10_000_000;
@@ -75,10 +77,10 @@ channel
         return;
       }
       $("stop").hidden = false;
-      $("status").textContent = "Po lidhet…";
+      $("status").textContent = "Connecting…";
       start(session).catch((e) => {
         stop();
-        $("status").textContent = `Gabim: ${e.message}`;
+        $("status").textContent = `Error: ${e.message}`;
       });
     }
     if (current?.id !== id) return;
@@ -89,7 +91,7 @@ channel
     if (state !== "SUBSCRIBED") return;
     $("code").textContent = code;
     $("qr").src = await window.mv.qr(`${WEB_URL}/?c=${code}`);
-    $("status").textContent = "Gati për lidhje.";
+    $("status").textContent = "Ready to connect.";
   });
 
 $("stop").onclick = () => stop();
