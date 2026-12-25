@@ -52,9 +52,9 @@ export default function Home() {
 
   function connect() {
     setBusy(true);
-    setStatus("Po kërkoj kompjuterin…");
+    setStatus("Looking for your computer…");
     const id = Math.random().toString(36).slice(2);
-    const channel = supabase.channel(`mv-${code}`);
+    const channel = supabase.channel(`ls-${code}`);
     const s = { id, channel };
     session.current = s;
 
@@ -63,10 +63,10 @@ export default function Home() {
         if (payload.id !== id || session.current !== s) return;
         if (payload.kind === "wait") {
           clearTimeout(s.timer);
-          setStatus("Prano lidhjen në kompjuter.");
+          setStatus("Accept the connection on your computer.");
         }
-        if (payload.kind === "reject") stop("Kompjuteri e refuzoi ose është i zënë.");
-        if (payload.kind === "bye") stop("Kompjuteri e mbylli lidhjen.");
+        if (payload.kind === "reject") stop("The computer declined or is busy.");
+        if (payload.kind === "bye") stop("The computer ended the connection.");
         if (payload.kind === "offer") {
           const pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
           s.pc = pc;
@@ -76,7 +76,7 @@ export default function Home() {
             setLive(true);
           };
           pc.onconnectionstatechange = () => {
-            if (pc.connectionState === "failed") stop("Lidhja dështoi. Sigurohu që të dyja janë në të njëjtin Wi-Fi.");
+            if (pc.connectionState === "failed") stop("Connection failed. Make sure both devices are on the same Wi-Fi.");
           };
           await pc.setRemoteDescription(payload.sdp);
           await pc.setLocalDescription(await pc.createAnswer());
@@ -86,37 +86,37 @@ export default function Home() {
       })
       .subscribe((state) => {
         if (state !== "SUBSCRIBED") return;
-        const device = navigator.userAgent.match(/iPhone|iPad|Android|Windows|Mac/)?.[0] || "Pajisje";
+        const device = navigator.userAgent.match(/iPhone|iPad|Android|Windows|Mac/)?.[0] || "Device";
         send({ kind: "join", device });
-        s.timer = setTimeout(() => stop("Nuk u gjet. Kontrollo kodin dhe hap MultiView në PC."), 8000);
+        s.timer = setTimeout(() => stop("Not found. Check the code and open LinkScreen on your PC."), 8000);
       });
   }
 
   function fullscreen() {
     if (box.current.requestFullscreen) box.current.requestFullscreen();
-    else alert("Në iPhone: Share → Add to Home Screen, pastaj hape prej aty.");
+    else alert("On iPhone: tap Share, then Add to Home Screen, and open it from there.");
   }
 
   return (
     <>
       <main>
-        <h1>MultiView</h1>
-        <p>Shkruaj kodin që shfaqet në kompjuter.</p>
+        <h1>LinkScreen</h1>
+        <p>Enter the code shown on your computer.</p>
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
           inputMode="numeric"
           placeholder="000000"
-          aria-label="Kodi i lidhjes"
+          aria-label="Pairing code"
         />
-        <button onClick={connect} disabled={code.length !== 6 || busy}>Lidhu</button>
+        <button onClick={connect} disabled={code.length !== 6 || busy}>Connect</button>
         <p role="status">{status}</p>
       </main>
       <div ref={box} className={live ? "screen" : "hidden"}>
         <video ref={video} autoPlay playsInline muted />
         <div className="bar">
           <button onClick={fullscreen}>Fullscreen</button>
-          <button onClick={() => stop("U shkëpute.")}>Shkëputu</button>
+          <button onClick={() => stop("Disconnected.")}>Disconnect</button>
         </div>
       </div>
     </>

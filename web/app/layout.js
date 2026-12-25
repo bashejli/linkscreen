@@ -1,11 +1,11 @@
 import "./globals.css";
 
-export const metadata = { title: "MultiView", description: "Ekran i dytë për PC-në tënde" };
+export const metadata = { title: "LinkScreen", description: "A second screen for your Windows PC" };
 export const viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="sq">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

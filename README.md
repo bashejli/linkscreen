@@ -1,17 +1,17 @@
-# MultiView
+# LinkScreen
 
-Përdor telefonin, tabletin ose laptopin si ekran për PC-në me Windows.
-Faza 1: Mirror Screen, lidhje me QR ose kod 6-shifror.
+Use your phone, tablet or laptop as a screen for your Windows PC.
+Phase 1: Mirror Screen, pairing by QR code or 6-digit code.
 
-## Instalimi
-1. Krijo një projekt Supabase.
-2. Web: krijo `web/.env.local` me `NEXT_PUBLIC_SUPABASE_URL` dhe `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-3. Desktop: kopjo `desktop/config.example.js` si `desktop/config.js` dhe plotësoje.
+## Setup
+1. Create a Supabase project.
+2. Web: create `web/.env.local` with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. Desktop: copy `desktop/config.example.js` to `desktop/config.js` and fill it in.
 
 ```
 cd web && npm install && npm run dev
 cd desktop && npm install && npm start
 ```
 
-## Licenca
+## License
 MIT

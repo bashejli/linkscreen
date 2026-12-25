@@ -1,5 +1,5 @@
 {
-  "name": "multiview-web",
+  "name": "linkscreen-web",
   "private": true,
   "scripts": {
     "dev": "next dev",
